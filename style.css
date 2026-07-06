@@ -1,0 +1,469 @@
+/* Style Design System & Styling for AlphaCalc */
+
+/* Variables & Theme configuration */
+:root {
+    /* Fonts */
+    --font-primary: 'Inter', sans-serif;
+    --font-display: 'Outfit', sans-serif;
+
+    /* Common Layout & FX */
+    --border-radius-outer: 32px;
+    --border-radius-inner: 20px;
+    --border-radius-btn: 16px;
+    --transition-speed: 0.3s;
+    --transition-btn: 0.1s;
+    --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    --border-glow: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Dark Theme (Default) */
+[data-theme="dark"] {
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #090d16 50%, #1e112c 100%);
+    --card-bg: rgba(15, 23, 42, 0.45);
+    --card-border: rgba(255, 255, 255, 0.08);
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    --btn-num-bg: rgba(255, 255, 255, 0.04);
+    --btn-num-hover: rgba(255, 255, 255, 0.09);
+    --btn-num-text: #f1f5f9;
+    
+    --btn-action-bg: rgba(14, 116, 144, 0.15);
+    --btn-action-hover: rgba(14, 116, 144, 0.3);
+    --btn-action-text: #22d3ee;
+    
+    --btn-operator-bg: rgba(139, 92, 246, 0.15);
+    --btn-operator-hover: rgba(139, 92, 246, 0.3);
+    --btn-operator-text: #a78bfa;
+    
+    --btn-equals-bg: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+    --btn-equals-hover: linear-gradient(135deg, #22d3ee 0%, #a78bfa 100%);
+    --btn-equals-text: #ffffff;
+    --btn-equals-glow: 0 8px 24px rgba(6, 182, 212, 0.3);
+    
+    --display-bg: rgba(10, 15, 30, 0.4);
+    
+    /* Decorative Orbs */
+    --orb-1-color: rgba(99, 102, 241, 0.15);
+    --orb-2-color: rgba(232, 121, 249, 0.12);
+    --orb-3-color: rgba(45, 212, 191, 0.12);
+}
+
+/* Light Theme */
+[data-theme="light"] {
+    --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #fae8ff 100%);
+    --card-bg: rgba(255, 255, 255, 0.45);
+    --card-border: rgba(255, 255, 255, 0.5);
+    
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    
+    --btn-num-bg: rgba(255, 255, 255, 0.7);
+    --btn-num-hover: rgba(255, 255, 255, 0.95);
+    --btn-num-text: #0f172a;
+    --btn-num-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    
+    --btn-action-bg: rgba(6, 182, 212, 0.08);
+    --btn-action-hover: rgba(6, 182, 212, 0.18);
+    --btn-action-text: #0891b2;
+    
+    --btn-operator-bg: rgba(139, 92, 246, 0.08);
+    --btn-operator-hover: rgba(139, 92, 246, 0.18);
+    --btn-operator-text: #6d28d9;
+    
+    --btn-equals-bg: linear-gradient(135deg, #06b6d4 0%, #7c3aed 100%);
+    --btn-equals-hover: linear-gradient(135deg, #0891b2 0%, #6d28d9 100%);
+    --btn-equals-text: #ffffff;
+    --btn-equals-glow: 0 8px 24px rgba(124, 58, 237, 0.25);
+    
+    --display-bg: rgba(255, 255, 255, 0.35);
+    
+    /* Decorative Orbs */
+    --orb-1-color: rgba(99, 102, 241, 0.08);
+    --orb-2-color: rgba(232, 121, 249, 0.08);
+    --orb-3-color: rgba(45, 212, 191, 0.08);
+}
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-primary);
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-gradient);
+    overflow: hidden;
+    position: relative;
+    color: var(--text-primary);
+    transition: background var(--transition-speed) ease;
+}
+
+/* Floating Decorative Orbs */
+.decor-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    pointer-events: none;
+    transition: background-color var(--transition-speed) ease;
+}
+
+.orb-1 {
+    width: 350px;
+    height: 350px;
+    background: var(--orb-1-color);
+    top: -50px;
+    left: -50px;
+    animation: float-slow 15s infinite alternate ease-in-out;
+}
+
+.orb-2 {
+    width: 300px;
+    height: 300px;
+    background: var(--orb-2-color);
+    bottom: -50px;
+    right: -50px;
+    animation: float-slow 18s infinite alternate-reverse ease-in-out;
+}
+
+.orb-3 {
+    width: 250px;
+    height: 250px;
+    background: var(--orb-3-color);
+    top: 40%;
+    left: 60%;
+    animation: float-medium 12s infinite alternate ease-in-out;
+}
+
+@keyframes float-slow {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, 60px) scale(1.1); }
+}
+
+@keyframes float-medium {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-30px, -45px) scale(0.9); }
+}
+
+/* App Container */
+.app-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    z-index: 1;
+}
+
+/* Calculator Card */
+.calculator-card {
+    width: 100%;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--border-radius-outer);
+    padding: 24px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-premium), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Header */
+.calc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px;
+}
+
+.calc-logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.logo-accent {
+    background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+    background: var(--btn-num-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-secondary);
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+}
+
+.theme-toggle-btn:hover {
+    color: var(--text-primary);
+    background: var(--btn-num-hover);
+    transform: translateY(-1px);
+}
+
+.theme-toggle-btn:active {
+    transform: translateY(1px);
+}
+
+.icon {
+    width: 18px;
+    height: 18px;
+    transition: transform var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hide toggle icon based on theme */
+[data-theme="dark"] .moon-icon {
+    display: none;
+}
+
+[data-theme="light"] .sun-icon {
+    display: none;
+}
+
+[data-theme="dark"] .sun-icon {
+    animation: rotate-sun 20s infinite linear;
+}
+
+@keyframes rotate-sun {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Screen Display */
+.calc-display {
+    background: var(--display-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--border-radius-inner);
+    padding: 20px 24px;
+    min-height: 125px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: 8px;
+    text-align: right;
+    word-break: break-all;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease;
+}
+
+.display-history {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    min-height: 1.2em;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color var(--transition-speed) ease;
+}
+
+.display-current-wrapper {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+}
+
+.display-operator-indicator {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--btn-operator-text);
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+.display-current {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    text-align: right;
+    scrollbar-width: none; /* Hide default scrollbar for clean layout */
+    transition: color var(--transition-speed) ease, font-size 0.15s ease;
+}
+
+.display-current::-webkit-scrollbar {
+    display: none; /* Hide scrollbar Chrome/Safari */
+}
+
+/* Button Grid */
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Button Base Styles */
+.btn {
+    border: none;
+    outline: none;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 500;
+    height: 66px;
+    border-radius: var(--border-radius-btn);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform var(--transition-btn) cubic-bezier(0.4, 0, 0.2, 1),
+                background-color var(--transition-speed) ease,
+                color var(--transition-speed) ease,
+                box-shadow var(--transition-btn) ease;
+    user-select: none;
+}
+
+/* Active pressing state animation */
+.btn:active,
+.btn.keyboard-active {
+    transform: scale(0.92);
+}
+
+.btn-icon {
+    width: 22px;
+    height: 22px;
+}
+
+/* Number Button styling */
+.btn-num, 
+.btn-num-decimal {
+    background: var(--btn-num-bg);
+    color: var(--btn-num-text);
+    box-shadow: var(--btn-num-shadow);
+    border: 1px solid transparent;
+}
+
+.btn-num:hover,
+.btn-num-decimal:hover {
+    background: var(--btn-num-hover);
+}
+
+[data-theme="light"] .btn-num {
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+/* Action Button styling (AC, Backspace, sign) */
+.btn-action,
+.btn-num-percent {
+    background: var(--btn-action-bg);
+    color: var(--btn-action-text);
+}
+
+.btn-action:hover,
+.btn-num-percent:hover {
+    background: var(--btn-action-hover);
+}
+
+/* Operator Button styling (+, -, *, /) */
+.btn-operator {
+    background: var(--btn-operator-bg);
+    color: var(--btn-operator-text);
+    font-size: 1.45rem;
+}
+
+.btn-operator:hover {
+    background: var(--btn-operator-hover);
+}
+
+/* Equals Button styling */
+.btn-equals {
+    background: var(--btn-equals-bg);
+    color: var(--btn-equals-text);
+    box-shadow: var(--btn-equals-glow);
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+.btn-equals:hover {
+    background: var(--btn-equals-hover);
+    box-shadow: var(--btn-equals-glow), 0 10px 30px rgba(6, 182, 212, 0.4);
+}
+
+/* Keyboard simulation helper when button matches key */
+.btn.keyboard-active {
+    filter: brightness(1.2) contrast(1.1);
+}
+
+/* Footer styling */
+.app-footer {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-align: center;
+    letter-spacing: 0.3px;
+    margin-top: 4px;
+}
+
+/* Responsive Scaling for smaller devices */
+@media (max-width: 400px) {
+    .calculator-card {
+        padding: 16px;
+        gap: 16px;
+    }
+    
+    .calc-grid {
+        gap: 10px;
+    }
+    
+    .btn {
+        height: 58px;
+        font-size: 1.2rem;
+        border-radius: 14px;
+    }
+    
+    .calc-display {
+        padding: 16px 20px;
+        min-height: 110px;
+    }
+    
+    .display-current {
+        font-size: 2.1rem;
+    }
+}
+
+@media (max-height: 650px) {
+    body {
+        overflow-y: auto;
+        padding: 20px 0;
+    }
+}
